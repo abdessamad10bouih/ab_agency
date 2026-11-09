@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Warm paper ramp (scripts on paper) + warm night ramp (the edit suite). */
+@theme {
+  --color-paper: #f3f0e8;
+  --color-card: #fdfbf7;
+  --color-raised: #ebe6dc;
+  --color-ink: #1f1b16;
+  --color-soft: #5e554a;
+  --color-muted: #7b7266;
+
+  --color-night: #161513;
+  --color-night-card: #1c1a18;
+  --color-night-raised: #262421;
+  --color-cream: #efe9de;
+  --color-cream-soft: #aaa398;
+  --color-cream-muted: #8a847a;
+
+  /* Brand accents: lime is the one accent, indigo appears once or twice. */
+  --color-lime: #c6ff3d;
+  --color-indigo: #3d2bff;
+  --color-lilac: #d9d6ff;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@utility wrap {
+  width: min(1240px, 92vw);
+  margin-inline: auto;
+}
+
+/* Burned-in caption highlight: the site's one signature mark on words. */
+@utility hl {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  padding: 0 0.12em;
+  border-radius: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Hidden until GSAP brings them in (ScrollReveal and Intro). */
+[data-reveal],
+[data-hero] {
+  opacity: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-hero] {
+    opacity: 1;
+  }
+}
